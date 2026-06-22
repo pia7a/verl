@@ -24,9 +24,13 @@ export SMOKE_TRAIN_SAMPLES=${SMOKE_TRAIN_SAMPLES:-16}
 export VEOMNI_PROFILE_ROOT=${VEOMNI_PROFILE_ROOT:-/workspace/task3/VeOmni-0.1.11/profile}
 export PROFILE_KIND=${PROFILE_KIND:-rl}
 export PROFILE_RUN_NAME=${PROFILE_RUN_NAME:-${RUN_NAME}}
+export VERL_MOE_PROFILE_DIR=${VERL_MOE_PROFILE_DIR:-"${VEOMNI_PROFILE_ROOT}/runs/${PROFILE_KIND}/${PROFILE_RUN_NAME}"}
+export VERL_MOE_MONITOR_DIR=${VERL_MOE_MONITOR_DIR:-"${VERL_MOE_PROFILE_DIR}/moe_monitor"}
 export MOE_TIMING_ENABLE=${MOE_TIMING_ENABLE:-1}
+export VERL_MOE_TIMING_DIR=${VERL_MOE_TIMING_DIR:-"${VERL_MOE_PROFILE_DIR}/moe_timing"}
 export VERL_MOE_TIMING_NUM_LAYERS=${VERL_MOE_TIMING_NUM_LAYERS:-48}
 export VEOMNI_FULL_PROFILE_ENABLE=${VEOMNI_FULL_PROFILE_ENABLE:-1}
+export VEOMNI_FULL_PROFILE_DIR=${VEOMNI_FULL_PROFILE_DIR:-"${VERL_MOE_PROFILE_DIR}/full_timing"}
 export VEOMNI_FULL_PROFILE_START_STEP=${VEOMNI_FULL_PROFILE_START_STEP:-1}
 export VEOMNI_FULL_PROFILE_EVERY_N=${VEOMNI_FULL_PROFILE_EVERY_N:-1}
 export VEOMNI_FULL_PROFILE_RANKS=${VEOMNI_FULL_PROFILE_RANKS:-all}
@@ -35,6 +39,7 @@ export VEOMNI_FULL_PROFILE_RUN_KIND=${VEOMNI_FULL_PROFILE_RUN_KIND:-rl}
 
 # Keep heavy torch_npu profiler disabled unless explicitly requested.
 export VEOMNI_TORCH_PROFILE_ENABLE=${VEOMNI_TORCH_PROFILE_ENABLE:-0}
+export VEOMNI_TORCH_PROFILE_DIR=${VEOMNI_TORCH_PROFILE_DIR:-"${VERL_MOE_PROFILE_DIR}/torch_profiler"}
 export VEOMNI_TORCH_PROFILE_ACTIVITIES=${VEOMNI_TORCH_PROFILE_ACTIVITIES:-cpu,npu}
 
 export TOTAL_TRAINING_STEPS=${TOTAL_TRAINING_STEPS:-1}
@@ -83,4 +88,22 @@ exec bash "${SCRIPT_DIR}/run_qwen3_vl_30b_a3b_veomni_smoke.sh" \
     +ray_kwargs.ray_init.runtime_env.env_vars.GLOO_SOCKET_IFNAME="${GLOO_SOCKET_IFNAME}" \
     +ray_kwargs.ray_init.runtime_env.env_vars.TP_SOCKET_IFNAME="${TP_SOCKET_IFNAME}" \
     +ray_kwargs.ray_init.runtime_env.env_vars.HCCL_SOCKET_IFNAME="${HCCL_SOCKET_IFNAME}" \
+    +ray_kwargs.ray_init.runtime_env.env_vars.VEOMNI_PROFILE_ROOT="${VEOMNI_PROFILE_ROOT}" \
+    +ray_kwargs.ray_init.runtime_env.env_vars.PROFILE_KIND="${PROFILE_KIND}" \
+    +ray_kwargs.ray_init.runtime_env.env_vars.PROFILE_RUN_NAME="${PROFILE_RUN_NAME}" \
+    +ray_kwargs.ray_init.runtime_env.env_vars.VERL_MOE_PROFILE_DIR="${VERL_MOE_PROFILE_DIR}" \
+    +ray_kwargs.ray_init.runtime_env.env_vars.VERL_MOE_MONITOR_DIR="${VERL_MOE_MONITOR_DIR}" \
+    +ray_kwargs.ray_init.runtime_env.env_vars.MOE_TIMING_ENABLE="${MOE_TIMING_ENABLE}" \
+    +ray_kwargs.ray_init.runtime_env.env_vars.VERL_MOE_TIMING_DIR="${VERL_MOE_TIMING_DIR}" \
+    +ray_kwargs.ray_init.runtime_env.env_vars.VERL_MOE_TIMING_NUM_LAYERS="${VERL_MOE_TIMING_NUM_LAYERS}" \
+    +ray_kwargs.ray_init.runtime_env.env_vars.VEOMNI_FULL_PROFILE_ENABLE="${VEOMNI_FULL_PROFILE_ENABLE}" \
+    +ray_kwargs.ray_init.runtime_env.env_vars.VEOMNI_FULL_PROFILE_DIR="${VEOMNI_FULL_PROFILE_DIR}" \
+    +ray_kwargs.ray_init.runtime_env.env_vars.VEOMNI_FULL_PROFILE_START_STEP="${VEOMNI_FULL_PROFILE_START_STEP}" \
+    +ray_kwargs.ray_init.runtime_env.env_vars.VEOMNI_FULL_PROFILE_EVERY_N="${VEOMNI_FULL_PROFILE_EVERY_N}" \
+    +ray_kwargs.ray_init.runtime_env.env_vars.VEOMNI_FULL_PROFILE_RANKS="${VEOMNI_FULL_PROFILE_RANKS}" \
+    +ray_kwargs.ray_init.runtime_env.env_vars.VEOMNI_FULL_PROFILE_WITH_BACKWARD="${VEOMNI_FULL_PROFILE_WITH_BACKWARD}" \
+    +ray_kwargs.ray_init.runtime_env.env_vars.VEOMNI_FULL_PROFILE_RUN_KIND="${VEOMNI_FULL_PROFILE_RUN_KIND}" \
+    +ray_kwargs.ray_init.runtime_env.env_vars.VEOMNI_TORCH_PROFILE_ENABLE="${VEOMNI_TORCH_PROFILE_ENABLE}" \
+    +ray_kwargs.ray_init.runtime_env.env_vars.VEOMNI_TORCH_PROFILE_DIR="${VEOMNI_TORCH_PROFILE_DIR}" \
+    +ray_kwargs.ray_init.runtime_env.env_vars.VEOMNI_TORCH_PROFILE_ACTIVITIES="${VEOMNI_TORCH_PROFILE_ACTIVITIES}" \
     "$@"
