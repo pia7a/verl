@@ -14,6 +14,7 @@ RUN_NAME=${RUN_NAME:-qwen3vl_a3b_grpo_npu_ep32_tp8_profile_$(date +%Y%m%d_%H%M%S
 export MODEL_PATH=${MODEL_PATH:-/workspace/model/Qwen3-VL-30B-A3B-Instruct}
 export SHAREGPT4V_ROOT=${SHAREGPT4V_ROOT:-/workspace/dataset/ShareGPT4V}
 export RUN_ROOT=${RUN_ROOT:-"${REPO_ROOT}/smoke_runs/${RUN_NAME}"}
+export SMOKE_REWARD_FN=${SMOKE_REWARD_FN:-"${SCRIPT_DIR}/compat/sharegpt4v_smoke_reward.py"}
 export SMOKE_NUM_SAMPLES=${SMOKE_NUM_SAMPLES:-32}
 export SMOKE_TRAIN_SAMPLES=${SMOKE_TRAIN_SAMPLES:-16}
 

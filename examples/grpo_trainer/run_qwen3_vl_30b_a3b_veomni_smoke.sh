@@ -159,7 +159,8 @@ PY
 
 TRAIN_FILE="${SMOKE_DATA_DIR}/train.parquet"
 TEST_FILE="${SMOKE_DATA_DIR}/test.parquet"
-REWARD_FN="${SMOKE_DATA_DIR}/sharegpt4v_smoke_reward.py"
+DEFAULT_REWARD_FN="${SMOKE_DATA_DIR}/sharegpt4v_smoke_reward.py"
+REWARD_FN=${SMOKE_REWARD_FN:-"${DEFAULT_REWARD_FN}"}
 
 PROJECT_NAME=${PROJECT_NAME:-verl_grpo_sharegpt4v_smoke}
 EXPERIMENT_NAME=${EXPERIMENT_NAME:-qwen3vl_a3b_layer16_veomni_smoke}
