@@ -105,5 +105,5 @@ exec bash "${SCRIPT_DIR}/run_qwen3_vl_30b_a3b_veomni_smoke.sh" \
     +ray_kwargs.ray_init.runtime_env.env_vars.VEOMNI_FULL_PROFILE_RUN_KIND="${VEOMNI_FULL_PROFILE_RUN_KIND}" \
     +ray_kwargs.ray_init.runtime_env.env_vars.VEOMNI_TORCH_PROFILE_ENABLE="${VEOMNI_TORCH_PROFILE_ENABLE}" \
     +ray_kwargs.ray_init.runtime_env.env_vars.VEOMNI_TORCH_PROFILE_DIR="${VEOMNI_TORCH_PROFILE_DIR}" \
-    +ray_kwargs.ray_init.runtime_env.env_vars.VEOMNI_TORCH_PROFILE_ACTIVITIES="${VEOMNI_TORCH_PROFILE_ACTIVITIES}" \
+    +ray_kwargs.ray_init.runtime_env.env_vars.VEOMNI_TORCH_PROFILE_ACTIVITIES="'${VEOMNI_TORCH_PROFILE_ACTIVITIES}'" \
     "$@"
