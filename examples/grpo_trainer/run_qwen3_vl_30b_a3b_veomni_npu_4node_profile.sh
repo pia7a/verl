@@ -6,6 +6,10 @@ SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 REPO_ROOT=$(cd "${SCRIPT_DIR}/../.." && pwd)
 cd "${REPO_ROOT}"
 
+if [[ -d /vllm/vllm ]]; then
+    export PYTHONPATH="/vllm:${PYTHONPATH:-}"
+fi
+
 RUN_NAME=${RUN_NAME:-qwen3vl_a3b_grpo_npu_ep32_tp8_profile_$(date +%Y%m%d_%H%M%S)}
 export MODEL_PATH=${MODEL_PATH:-/workspace/model/Qwen3-VL-30B-A3B-Instruct}
 export SHAREGPT4V_ROOT=${SHAREGPT4V_ROOT:-/workspace/dataset/ShareGPT4V}
