@@ -6,8 +6,11 @@ SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 REPO_ROOT=$(cd "${SCRIPT_DIR}/../.." && pwd)
 cd "${REPO_ROOT}"
 
+export VEOMNI_ROOT=${VEOMNI_ROOT:-/workspace/task3/VeOmni-0.1.11}
 if [[ -d /vllm/vllm ]]; then
-    export PYTHONPATH="/vllm:${PYTHONPATH:-}"
+    export PYTHONPATH="/vllm:${REPO_ROOT}:${VEOMNI_ROOT}:${PYTHONPATH:-}"
+else
+    export PYTHONPATH="${REPO_ROOT}:${VEOMNI_ROOT}:${PYTHONPATH:-}"
 fi
 
 RUN_NAME=${RUN_NAME:-qwen3vl_a3b_grpo_npu_ep32_tp8_profile_$(date +%Y%m%d_%H%M%S)}
@@ -65,6 +68,7 @@ export GLOO_SOCKET_IFNAME=${GLOO_SOCKET_IFNAME:-enp67s0f5}
 export TP_SOCKET_IFNAME=${TP_SOCKET_IFNAME:-${GLOO_SOCKET_IFNAME}}
 export HCCL_SOCKET_IFNAME=${HCCL_SOCKET_IFNAME:-${GLOO_SOCKET_IFNAME}}
 export VLLM_ASCEND_ENABLE_NZ=${VLLM_ASCEND_ENABLE_NZ:-0}
+export RAY_RUNTIME_PYTHONPATH=${RAY_RUNTIME_PYTHONPATH:-${PYTHONPATH}}
 
 exec bash "${SCRIPT_DIR}/run_qwen3_vl_30b_a3b_veomni_smoke.sh" \
     trainer.nnodes="${NNODES:-4}" \
@@ -74,4 +78,9 @@ exec bash "${SCRIPT_DIR}/run_qwen3_vl_30b_a3b_veomni_smoke.sh" \
     actor_rollout_ref.actor.veomni.rotary_pos_emb_implementation=npu \
     actor_rollout_ref.actor.veomni.swiglu_mlp_implementation=eager \
     actor_rollout_ref.actor.veomni.load_balancing_loss_implementation=eager \
+    +ray_kwargs.ray_init.address="${RAY_INIT_ADDRESS:-auto}" \
+    +ray_kwargs.ray_init.runtime_env.env_vars.PYTHONPATH="${RAY_RUNTIME_PYTHONPATH}" \
+    +ray_kwargs.ray_init.runtime_env.env_vars.GLOO_SOCKET_IFNAME="${GLOO_SOCKET_IFNAME}" \
+    +ray_kwargs.ray_init.runtime_env.env_vars.TP_SOCKET_IFNAME="${TP_SOCKET_IFNAME}" \
+    +ray_kwargs.ray_init.runtime_env.env_vars.HCCL_SOCKET_IFNAME="${HCCL_SOCKET_IFNAME}" \
     "$@"
