@@ -37,6 +37,7 @@ export VEOMNI_FULL_PROFILE_START_STEP=${VEOMNI_FULL_PROFILE_START_STEP:-1}
 export VEOMNI_FULL_PROFILE_EVERY_N=${VEOMNI_FULL_PROFILE_EVERY_N:-1}
 export VEOMNI_FULL_PROFILE_RANKS=${VEOMNI_FULL_PROFILE_RANKS:-all}
 export VEOMNI_FULL_PROFILE_WITH_BACKWARD=${VEOMNI_FULL_PROFILE_WITH_BACKWARD:-1}
+export VEOMNI_MOE_TIMING_SYNC_EVENTS=${VEOMNI_MOE_TIMING_SYNC_EVENTS:-0}
 export VEOMNI_FULL_PROFILE_RUN_KIND=${VEOMNI_FULL_PROFILE_RUN_KIND:-rl}
 
 # Keep heavy torch_npu profiler disabled unless explicitly requested.
@@ -106,6 +107,7 @@ exec bash "${SCRIPT_DIR}/run_qwen3_vl_30b_a3b_veomni_smoke.sh" \
     +ray_kwargs.ray_init.runtime_env.env_vars.VEOMNI_FULL_PROFILE_EVERY_N="'${VEOMNI_FULL_PROFILE_EVERY_N}'" \
     +ray_kwargs.ray_init.runtime_env.env_vars.VEOMNI_FULL_PROFILE_RANKS="${VEOMNI_FULL_PROFILE_RANKS}" \
     +ray_kwargs.ray_init.runtime_env.env_vars.VEOMNI_FULL_PROFILE_WITH_BACKWARD="'${VEOMNI_FULL_PROFILE_WITH_BACKWARD}'" \
+    +ray_kwargs.ray_init.runtime_env.env_vars.VEOMNI_MOE_TIMING_SYNC_EVENTS="'${VEOMNI_MOE_TIMING_SYNC_EVENTS}'" \
     +ray_kwargs.ray_init.runtime_env.env_vars.VEOMNI_FULL_PROFILE_RUN_KIND="${VEOMNI_FULL_PROFILE_RUN_KIND}" \
     +ray_kwargs.ray_init.runtime_env.env_vars.VEOMNI_TORCH_PROFILE_ENABLE="'${VEOMNI_TORCH_PROFILE_ENABLE}'" \
     +ray_kwargs.ray_init.runtime_env.env_vars.VEOMNI_TORCH_PROFILE_DIR="${VEOMNI_TORCH_PROFILE_DIR}" \
