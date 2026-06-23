@@ -21,7 +21,9 @@ export SMOKE_REWARD_FN=${SMOKE_REWARD_FN:-"${SCRIPT_DIR}/compat/sharegpt4v_smoke
 export SMOKE_NUM_SAMPLES=${SMOKE_NUM_SAMPLES:-32}
 export SMOKE_TRAIN_SAMPLES=${SMOKE_TRAIN_SAMPLES:-16}
 
-export VEOMNI_PROFILE_ROOT=${VEOMNI_PROFILE_ROOT:-/workspace/task3/VeOmni-0.1.11/profile}
+# Keep RL profiling artifacts with the verl run script, matching the GPU-style
+# profile/runs/<kind>/<run> layout inside the owning repository.
+export VEOMNI_PROFILE_ROOT=${VEOMNI_PROFILE_ROOT:-"${REPO_ROOT}/profile"}
 export PROFILE_KIND=${PROFILE_KIND:-rl}
 export PROFILE_RUN_NAME=${PROFILE_RUN_NAME:-${RUN_NAME}}
 export VERL_MOE_PROFILE_DIR=${VERL_MOE_PROFILE_DIR:-"${VEOMNI_PROFILE_ROOT}/runs/${PROFILE_KIND}/${PROFILE_RUN_NAME}"}

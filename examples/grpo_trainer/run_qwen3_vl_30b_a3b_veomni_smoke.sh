@@ -19,8 +19,9 @@ SMOKE_TRAIN_SAMPLES=${SMOKE_TRAIN_SAMPLES:-24}
 
 # Keep MoE profile outputs with VeOmni so the same plotting scripts can be
 # reused by verl GRPO runs and standalone VeOmni pretraining runs.  Inputs are
-# raw monitor/timing JSONL files; outputs are written under profile/runs/<run>.
-VEOMNI_PROFILE_ROOT=${VEOMNI_PROFILE_ROOT:-/workspace/task3/VeOmni-0.1.11/profile}
+# Raw monitor/timing JSONL files; outputs are written under
+# profile/runs/<kind>/<run> in this verl repository, matching GPU layout.
+VEOMNI_PROFILE_ROOT=${VEOMNI_PROFILE_ROOT:-"${REPO_ROOT}/profile"}
 PROFILE_KIND=${PROFILE_KIND:-rl}
 PROFILE_RUN_NAME=${PROFILE_RUN_NAME:-"$(basename "${RUN_ROOT}")"}
 VERL_MOE_PROFILE_DIR=${VERL_MOE_PROFILE_DIR:-"${VEOMNI_PROFILE_ROOT}/runs/${PROFILE_KIND}/${PROFILE_RUN_NAME}"}
