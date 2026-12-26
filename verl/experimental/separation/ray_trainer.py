@@ -223,6 +223,8 @@ class SeparateRayPPOTrainer(RayPPOTrainer):
                     OmegaConf.select(self.config.global_profiler.global_tool_config.nsys, "worker_nsight_options")
                 )
         wg_kwargs["device_name"] = self.device_name
+        # Keep Trainer allocator settings separate from the Rollout sleep pool.
+        wg_kwargs["worker_env"] = OmegaConf.to_container(self.config.trainer.get("worker_env", OmegaConf.create({})))
 
         for resource_pool, class_dict in self.resource_pool_to_cls.items():
             worker_dict_cls = create_colocated_worker_cls(class_dict=class_dict)

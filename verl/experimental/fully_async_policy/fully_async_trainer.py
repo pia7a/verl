@@ -118,6 +118,9 @@ class FullyAsyncTrainer(SeparateRayPPOTrainer):
         self.next_step_profile = False
         self.last_val_metrics = {}
         self.metrics = {}
+        from verl.experimental.fully_async_policy.benchmark import AsyncBenchmark
+
+        self.benchmark = AsyncBenchmark(config.trainer.get("benchmark_output_dir"))
         self.timing_raw = {}
         # reward message
         self.future_reward = None
@@ -433,22 +436,28 @@ class FullyAsyncTrainer(SeparateRayPPOTrainer):
         self._fit_start_profile(should_profiler=should_profile)
 
         with marked_timer("step", self.timing_raw):
-            batch = await self._fit_generate(None)
+            with self.benchmark.span("wait_for_samples", self.global_steps):
+                batch = await self._fit_generate(None)
             batch = self._fit_compute_reward(batch)
-            batch = self._fit_compute_log_prob(batch)
-            batch = self._fit_compute_ref_log_prob(batch)
+            with self.benchmark.span("old_log_prob", self.global_steps):
+                batch = self._fit_compute_log_prob(batch)
+            with self.benchmark.span("ref_log_prob", self.global_steps):
+                batch = self._fit_compute_ref_log_prob(batch)
             batch = self._fit_compute_critic(batch)
             batch = self._fit_compute_advantage(batch)
             batch = self._fit_update_critic(batch)
-            batch = self._fit_update_actor(batch)
+            with self.benchmark.span("update_actor", self.global_steps):
+                batch = self._fit_update_actor(batch)
             self._fit_update_local_step()
-            await self._fit_update_weights()
+            with self.benchmark.span("param_sync", self.global_steps):
+                await self._fit_update_weights()
             self._fit_dump_data(batch)
 
         await self._fit_validate()
         self._fit_save_checkpoint()
         self._fit_stop_profile(should_profiler=should_profile)
         self._fit_collect_metrics(batch)
+        self.benchmark.save_step(self.global_steps, self.metrics)
         self._fit_postprocess_step()
 
     async def _fit_generate(self, batch: DataProto = None) -> DataProto | None:
